@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-slm-statusbar"
+        version="1.0.0">
+
+    <name>SLM StatusBar</name>
+    <description>Control del status bar nativo (estilo, color, visibilidad, overlay)</description>
+    <license>MIT</license>
+    <keywords>statusbar,style,color,overlay</keywords>
+
+    <engines>
+        <engine name="cordova" version=">=8.0.0" />
+        <engine name="cordova-android" version=">=9.0.0" />
+        <engine name="cordova-ios" version=">=6.0.0" />
+    </engines>
+
+    <js-module src="www/SLMStatusBar.js" name="SLMStatusBar">
+        <clobbers target="SLMStatusBar" />
+    </js-module>
+
+    <!-- iOS -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="SLMStatusBar">
+                <param name="ios-package" value="SLMStatusBar" />
+            </feature>
+        </config-file>
+
+        <config-file target="*-Info.plist" parent="UIViewControllerBasedStatusBarAppearance">
+            <true/>
+        </config-file>
+
+        <source-file src="src/ios/SLMStatusBar.swift" />
+
+        <preference name="SWIFTVERSION" default="5.0" />
+    </platform>
+
+    <!-- Android -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="SLMStatusBar">
+                <param name="android-package" value="com.slm.statusbar.SLMStatusBar" />
+            </feature>
+        </config-file>
+
+        <source-file src="src/android/SLMStatusBar.java" target-dir="src/com/slm/statusbar" />
+    </platform>
+
+</plugin>
